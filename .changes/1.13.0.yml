@@ -1,5 +1,5 @@
 version: 1.13.0
-pr_number: null # TODO: set once the PR is open
+pr_number: 194
 is_breaking: true
 schema_data_changes:
   entries:
