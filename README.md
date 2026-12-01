@@ -261,7 +261,7 @@ The package takes into consideration that not every Shopify connection may have 
 vars:
     shopify_using_abandoned_checkout: false # TRUE by default. Setting to false will disable `abandoned_checkout`, `abandoned_checkout_discount_code`, and `abandoned_checkout_shipping_line`.
     shopify_using_metafield: false  # TRUE by default.
-    shopify_using_fulfillment_order_line: false # TRUE by default. Setting to false makes `shopify__inventory_levels` link every fulfillment on an order to every line on that order.
+    shopify_using_fulfillment_order_line: false # TRUE by default. Setting to false makes `shopify__inventory_levels` count each order line once at every location that fulfilled part of its order.
     shopify_using_discount_code_app: true # FALSE by default.
     shopify_using_fulfillment_event: true # FALSE by default. 
     shopify_using_product_variant_media: true # FALSE by default.
@@ -279,7 +279,7 @@ vars:
     shopify_gql_using_abandoned_checkout: false # TRUE by default. Setting to false will disable `abandoned_checkout` and `abandoned_checkout_discount_code`
     shopify_gql_using_customer_visit: false # TRUE by default
     shopify_gql_using_fulfillment_order_line_item: false # TRUE by default
-    shopify_gql_using_fulfillment_line_item: false # TRUE by default. Setting to false makes `shopify_gql__inventory_levels` link every fulfillment on an order to every line on that order.
+    shopify_gql_using_fulfillment_line_item: false # TRUE by default. Setting to false makes `shopify_gql__inventory_levels` count each order line once at every location that fulfilled part of its order.
     shopify_gql_using_metafield: false  # TRUE by default.
     shopify_gql_using_collection_rule: true # FALSE by default.
     shopify_gql_using_discount_code_app: true # FALSE by default.

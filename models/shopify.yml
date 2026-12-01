@@ -888,9 +888,9 @@ models:
       - name: variant_sellable_online_quantity
         description: The total sellable quantity of the variant for online channels.
       - name: subtotal_sold
-        description: Total amount (monetary, in shop currency) sold from the inventory level. Includes refunds.
+        description: Total pre-tax amount (in shop currency) of order lines shipped from this inventory level. Includes refunds. When a line ships from more than one location, its amount is split by each location's share of the line's units. Cancelled, errored, and failed fulfillments are excluded.
       - name: quantity_sold
-        description: Total quantity sold from the inventory level. Includes refunds.
+        description: Total units shipped from this inventory level. Includes refunds. Counts only the units each fulfillment contains, and excludes cancelled, errored, and failed fulfillments.
       - name: count_distinct_orders
         description: The number of distinct orders placed from this inventory level. 
       - name: count_distinct_customers
@@ -902,9 +902,9 @@ models:
       - name: last_order_timestamp
         description: The timestamp of the first order against this inventory level.
       - name: subtotal_sold_refunds
-        description: The monetary amount (in shop currency) of inventory level goods that have been refunded.
+        description: The monetary amount (in shop currency) of inventory level goods that have been refunded. When a line ships from more than one location, its refund is split by each location's share of the line's units.
       - name: quantity_sold_refunds 
-        description: The quantity of inventory level goods that have been refunded.
+        description: The quantity of inventory level goods that have been refunded. When a line ships from more than one location, its refund is split by each location's share of the line's units, so this can be a fraction.
       - name: net_subtotal_sold
         description: Net monetary amount sold (in shop currency) from the inventory level. Excludes refunds.
       - name: net_quantity_sold
