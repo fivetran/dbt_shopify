@@ -913,26 +913,32 @@ models:
         description: >
           Count of currently pending distinct fulfillments for this inventory level.
           "Pending" = Shopify has created the fulfillment and is waiting for the third-party fulfillment service to transition it to 'open' or 'success'.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_open
         description: >
           Count of currently open distinct fulfillments for this inventory level.
           "Open" = The fulfillment has been acknowledged by the service and is in processing.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_success
         description: >
           Count of successful distinct fulfillments for this inventory level.
           "Success" = The fulfillment was successful.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_cancelled
         description: >
           Count of cancelled distinct fulfillments for this inventory level.
           "Cancelled" = The fulfillment was cancelled.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_error
         description: >
           Count of distinct fulfillments for this inventory level that encountered an error.
           "Error" = There was an error with the fulfillment request.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_failure
         description: >
           Count of distinct fulfillments for this inventory level that failed.
           "Failure" = The fulfillment request failed.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: source_relation
         description: "{{ doc('source_relation') }}"
       - name: available_quantity

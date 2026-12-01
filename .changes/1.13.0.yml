@@ -9,11 +9,13 @@ schema_data_changes:
     change_type: Corrected values
     old: Every fulfillment on an order is linked to every line on that order. `quantity_sold`,
       `subtotal_sold`, and the refund metrics are counted once per fulfillment, including
-      cancelled fulfillments and fulfillments at other locations.
+      cancelled fulfillments and fulfillments at other locations. The `count_fulfillment_*`
+      columns count every fulfillment on the order.
     new: Each line is linked only to the fulfillments that contain it. `quantity_sold`
       counts the units each location shipped, excluding `cancelled`, `error`, and `failure`
       fulfillments. `subtotal_sold` and the refund metrics are split by each location's
-      share of the line.
+      share of the line. The `count_fulfillment_*` columns count only fulfillments that
+      contain the variant.
     is_breaking: true
     notes: Fixes inflated sold and refund metrics for orders with more than one fulfillment
       ([#179](https://github.com/fivetran/dbt_shopify/issues/179)). `quantity_sold_refunds`
