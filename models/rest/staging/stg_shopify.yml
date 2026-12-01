@@ -865,16 +865,23 @@ models:
 
   - name: stg_shopify__fulfillment_order_line
     description: Each record represents an order line included in a fulfillment, and the quantity of that line in the fulfillment. An order line can appear in more than one fulfillment.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - source_relation
+              - fulfillment_id
+              - order_line_id
     columns:
       - name: source_relation
         description: "{{ doc('source_relation') }}"
       - name: fulfillment_id
         description: The ID of the fulfillment that the line belongs to.
-        tests:
+        data_tests:
           - not_null
       - name: order_line_id
         description: The ID of the order line that was fulfilled.
-        tests:
+        data_tests:
           - not_null
       - name: order_id
         description: The ID of the order that the line belongs to.

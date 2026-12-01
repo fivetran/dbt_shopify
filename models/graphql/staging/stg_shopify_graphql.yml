@@ -1011,7 +1011,7 @@ models:
     columns:
       - name: unique_key
         description: Surrogate key hashed on `fulfillment_line_item_id` and `source_relation`.
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: _fivetran_synced
@@ -1020,11 +1020,11 @@ models:
         description: The ID of the fulfillment line item.
       - name: fulfillment_id
         description: The ID of the fulfillment that contains this line item.
-        tests:
+        data_tests:
           - not_null
       - name: order_line_id
         description: The ID of the order line item that is fulfilled.
-        tests:
+        data_tests:
           - not_null
       - name: product_id
         description: The ID of the product that is fulfilled.
