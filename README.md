@@ -5,7 +5,7 @@ This dbt package transforms data from Fivetran's Shopify connector into analytic
 
 ## Resources
 
-- Number of materialized models¹: 109 (REST API) / 125 (GraphQL API)
+- Number of materialized models¹: 111 (REST API) / 127 (GraphQL API)
 - Connector documentation
   - [Shopify connector documentation](https://fivetran.com/docs/connectors/applications/shopify)
   - [Shopify ERD](https://fivetran.com/docs/connectors/applications/shopify#schemainformation)
