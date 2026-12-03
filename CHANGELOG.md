@@ -1,3 +1,18 @@
+# dbt_shopify v1.13.0
+
+[PR #194](https://github.com/fivetran/dbt_shopify/pull/194) includes the following updates:
+
+## Schema/Data Change (--full-refresh required after upgrading)
+**2 total changes • 1 possible breaking change**
+
+| Data Model(s) | Change type | Old | New | Notes |
+| ------------- | ----------- | --- | --- | ----- |
+| `shopify__inventory_levels`<br>`shopify_gql__inventory_levels`<br>(Breaking) | Corrected values | Every fulfillment on an order is linked to every line on that order. `quantity_sold`, `subtotal_sold`, and the refund metrics are counted once per fulfillment, including cancelled fulfillments and fulfillments at other locations. The `count_fulfillment_*` columns count every fulfillment on the order. | Each line is linked only to the fulfillments that contain it. `quantity_sold` counts the units each location shipped, excluding `cancelled`, `error`, and `failure` fulfillments. `subtotal_sold` and the refund metrics are split by each location's share of the line. The `count_fulfillment_*` columns count only fulfillments that contain the variant. | Fixes inflated sold and refund metrics for orders with more than one fulfillment. `quantity_sold_refunds` can now be a fraction when a line ships from more than one location. |
+| `stg_shopify__fulfillment_order_line` + `*_tmp`<br>OR `stg_shopify_gql__fulfillment_line_item` + `*_tmp` | New staging model |  | Staging models for the `fulfillment_order_line` (REST API) and `fulfillment_line_item` (GraphQL API) source tables. | Enabled by default. If your connection doesn't sync these tables, set `shopify_using_fulfillment_order_line` or `shopify_gql_using_fulfillment_line_item` to `false`. The inventory metrics then fall back to the order-level link, counted once per line and location. |
+
+## Contributors
+- [@porkedchop](https://github.com/porkedchop) ([PR #180](https://github.com/fivetran/dbt_shopify/pull/180)) — Bishop Kammeraad: Reported the inflated inventory level metrics and opened the first fix, which counts each line once per location.
+
 # dbt_shopify v1.12.0
 
 [PR #192](https://github.com/fivetran/dbt_shopify/pull/192) includes the following updates:

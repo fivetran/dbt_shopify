@@ -47,3 +47,15 @@ The strategies for each model are:
 
 For Bigquery and Databricks, insert_overwrite was chosen for the cohort models since the date_day grain provides a suitable column to partition on. 
 Merge was chosen for the remaining models since this can handle updates to the records.
+
+### Attributing Inventory Level Sales to Fulfillments
+
+The `shopify__inventory_levels` and `shopify_gql__inventory_levels` models report sales per location. The `fulfillment` table stores the location, but it has no link to individual order lines. We use the `fulfillment_order_line` (REST API) and `fulfillment_line_item` (GraphQL API) tables to credit each order line only to the fulfillments that contain it.
+
+- `quantity_sold` counts the units each location shipped. We exclude `cancelled`, `error`, and `failure` fulfillments, so a cancelled fulfillment that is shipped again counts once.
+- `subtotal_sold`, `subtotal_sold_refunds`, and `quantity_sold_refunds` are split by each location's share of the line's units. For example, a 2-unit line that ships 1 unit from each of two locations credits half of its amount and half of its refunds to each location. Totals across locations add up to the line's real amount, but `quantity_sold_refunds` can be a fraction.
+- Refunds are not tied to a location in the source data, so we split them the same way as the sale.
+
+The `count_fulfillment_*` columns follow the same link: they count only the fulfillments that contain the inventory level's product variant, not every fulfillment on the order.
+
+If your connection doesn't sync these tables, set `shopify_using_fulfillment_order_line` or `shopify_gql_using_fulfillment_line_item` to `false`. The models then link each order line to every location that fulfilled part of its order, and count the full line once per location. This can overstate sales for orders shipped from more than one location.
