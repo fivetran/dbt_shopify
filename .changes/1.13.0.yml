@@ -17,19 +17,22 @@ schema_data_changes:
       each location's share of the line. The `count_fulfillment_*` columns count only
       fulfillments that contain the variant.
     is_breaking: true
-    notes: Fixes inflated sold and refund metrics for orders with more than one fulfillment
-      ([#179](https://github.com/fivetran/dbt_shopify/issues/179)). `quantity_sold_refunds`
-      can now be a fraction when a line ships from more than one location. Thanks
-      to [@porkedchop](https://github.com/porkedchop) for reporting the issue and
-      opening [PR
+    notes: Fixes inflated sold and refund metrics for orders with more than one fulfillment. `quantity_sold_refunds`
+      can now be a fraction when a line ships from more than one location.
   - models:
-    - '`stg_shopify__fulfillment_order_line`'
-    - '`stg_shopify_gql__fulfillment_line_item`'
-    change_type: New model
+    - '`stg_shopify__fulfillment_order_line` + `*_tmp`'
+    - 'OR `stg_shopify_gql__fulfillment_line_item` + `*_tmp`'
+    change_type: New staging model
     new: Staging models for the `fulfillment_order_line` (REST API) and `fulfillment_line_item`
       (GraphQL API) source tables.
     is_breaking: false
     notes: Enabled by default. If your connection doesn't sync these tables, set `shopify_using_fulfillment_order_line`
       or `shopify_gql_using_fulfillment_line_item` to `false`. The inventory metrics
       then fall back to the order-level link, counted once per line and location.
+contributors:
+- name: Bishop Kammeraad
+  github_handle: porkedchop
+  contribution: Reported the inflated inventory level metrics and opened the first
+    fix, which counts each line once per location.
+  pr_number: 180
 date: '2026-12-01'
