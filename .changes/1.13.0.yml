@@ -17,11 +17,12 @@ schema_data_changes:
       each location's share of the line. The `count_fulfillment_*` columns count only
       fulfillments that contain the variant.
     is_breaking: true
-    notes: Fixes inflated sold and refund metrics for orders with more than one fulfillment. `quantity_sold_refunds`
-      can now be a fraction when a line ships from more than one location.
+    notes: Fixes inflated sold and refund metrics for orders with more than one fulfillment.
+      `quantity_sold_refunds` can now be a fraction when a line ships from more than
+      one location.
   - models:
     - '`stg_shopify__fulfillment_order_line` + `*_tmp`'
-    - 'OR `stg_shopify_gql__fulfillment_line_item` + `*_tmp`'
+    - OR `stg_shopify_gql__fulfillment_line_item` + `*_tmp`
     change_type: New staging model
     new: Staging models for the `fulfillment_order_line` (REST API) and `fulfillment_line_item`
       (GraphQL API) source tables.
