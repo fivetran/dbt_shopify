@@ -4,6 +4,5 @@ new_features:
 - title: Lake Compute Compatibility
   description: Adds support for a Fivetran Managed Data Lake Service (MDLS) destination
     with [Lake Compute](https://docs.getdbt.com/docs/lake-compute) enabled (requires
-    dbt v2). Lake Compute does not support views, so models that build as views on
-    other destinations build as tables on Lake Compute.
+    dbt v2). On Lake Compute, views and incremental models are materialized as tables.
 date: '2026-12-07'
