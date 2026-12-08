@@ -1,7 +1,7 @@
 {{
     config(
         enabled=var('shopify_api', 'rest') == var('shopify_api_override','graphql'),
-        materialized='table' if shopify.shopify_is_databricks_sql_warehouse() else 'incremental',
+        materialized='table' if target.type == 'lakecompute' else ('table' if shopify.shopify_is_databricks_sql_warehouse() else 'incremental'),
         unique_key='customer_cohort_id',
         incremental_strategy='insert_overwrite' if target.type in ('bigquery', 'databricks', 'spark') else 'delete+insert',
         partition_by={
