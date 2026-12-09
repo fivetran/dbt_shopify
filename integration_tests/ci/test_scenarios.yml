@@ -44,6 +44,8 @@ test_scenarios:
       shopify_gql_using_collection_rule: true
       shopify_gql_using_customer_visit: false
       shopify_gql_using_return: true
+      shopify_using_fulfillment_order_line: false
+      shopify_gql_using_fulfillment_line_item: false
     include_incremental: false
 
   - name: "MDLS"

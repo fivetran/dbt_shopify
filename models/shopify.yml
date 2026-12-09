@@ -888,23 +888,23 @@ models:
       - name: variant_sellable_online_quantity
         description: The total sellable quantity of the variant for online channels.
       - name: subtotal_sold
-        description: Total amount (monetary, in shop currency) sold from the inventory level. Includes refunds.
+        description: Total pre-tax amount (in shop currency) of order lines shipped from this inventory level. Includes refunds. When a line ships from more than one location, its amount is split by each location's share of the line's units. Cancelled, errored, and failed fulfillments are excluded.
       - name: quantity_sold
-        description: Total quantity sold from the inventory level. Includes refunds.
+        description: Total units shipped from this inventory level. Includes refunds. Counts only the units each fulfillment contains, and excludes cancelled, errored, and failed fulfillments.
       - name: count_distinct_orders
-        description: The number of distinct orders placed from this inventory level. 
+        description: The number of distinct orders placed from this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: count_distinct_customers
-        description: The number of distinct customers (based on customer_id) that have placed orders against this inventory level.
+        description: The number of distinct customers (based on customer_id) that have placed orders against this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: count_distinct_customer_emails
-        description: The number of distinct customer emails that have placed orders against this inventory level.
+        description: The number of distinct customer emails that have placed orders against this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: first_order_timestamp
-        description: The timetamp of the first order against this inventory level.
+        description: The timetamp of the first order against this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: last_order_timestamp
-        description: The timestamp of the first order against this inventory level.
+        description: The timestamp of the first order against this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: subtotal_sold_refunds
-        description: The monetary amount (in shop currency) of inventory level goods that have been refunded.
+        description: The monetary amount (in shop currency) of inventory level goods that have been refunded. Excludes `cancel` refunds, which are for units that never shipped. When a line ships from more than one location, its refunds are split by each location's share of the line's shipped units.
       - name: quantity_sold_refunds 
-        description: The quantity of inventory level goods that have been refunded.
+        description: The quantity of inventory level goods that have been refunded. Excludes `cancel` refunds, which are for units that never shipped. When a line ships from more than one location, its refunds are split by each location's share of the line's shipped units, so this can be a fraction.
       - name: net_subtotal_sold
         description: Net monetary amount sold (in shop currency) from the inventory level. Excludes refunds.
       - name: net_quantity_sold
@@ -913,26 +913,32 @@ models:
         description: >
           Count of currently pending distinct fulfillments for this inventory level.
           "Pending" = Shopify has created the fulfillment and is waiting for the third-party fulfillment service to transition it to 'open' or 'success'.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_open
         description: >
           Count of currently open distinct fulfillments for this inventory level.
           "Open" = The fulfillment has been acknowledged by the service and is in processing.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_success
         description: >
           Count of successful distinct fulfillments for this inventory level.
           "Success" = The fulfillment was successful.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_cancelled
         description: >
           Count of cancelled distinct fulfillments for this inventory level.
           "Cancelled" = The fulfillment was cancelled.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_error
         description: >
           Count of distinct fulfillments for this inventory level that encountered an error.
           "Error" = There was an error with the fulfillment request.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: count_fulfillment_failure
         description: >
           Count of distinct fulfillments for this inventory level that failed.
           "Failure" = The fulfillment request failed.
+          Counts only fulfillments that contain this inventory level's product variant.
       - name: source_relation
         description: "{{ doc('source_relation') }}"
       - name: available_quantity
