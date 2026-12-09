@@ -13,16 +13,18 @@ schema_data_changes:
       columns count every fulfillment on the order.
     new: Each line is linked only to the fulfillments that contain it. `quantity_sold`
       counts the units each location shipped, excluding `cancelled`, `error`, and
-      `failure` fulfillments. `subtotal_sold` and the refund metrics are split by
-      each location's share of the line. The `count_fulfillment_*` columns count only
-      fulfillments that contain the variant.
+      `failure` fulfillments. `subtotal_sold` is split by each location's share of
+      the line. The refund metrics exclude `cancel` refunds, for units that never shipped,
+      and are split by each location's share of the shipped units. The order, customer,
+      and order timestamp columns count only locations that shipped the line. The
+      `count_fulfillment_*` columns count only fulfillments that contain the variant.
     is_breaking: true
     notes: Fixes inflated sold and refund metrics for orders with more than one fulfillment.
       `quantity_sold_refunds` can now be a fraction when a line ships from more than
       one location.
   - models:
     - '`stg_shopify__fulfillment_order_line` + `*_tmp`'
-    - OR `stg_shopify_gql__fulfillment_line_item` + `*_tmp`
+    - 'OR `stg_shopify_gql__fulfillment_line_item` + `*_tmp`'
     change_type: New staging model
     new: Staging models for the `fulfillment_order_line` (REST API) and `fulfillment_line_item`
       (GraphQL API) source tables.
@@ -30,6 +32,8 @@ schema_data_changes:
     notes: Enabled by default. If your connection doesn't sync these tables, set `shopify_using_fulfillment_order_line`
       or `shopify_gql_using_fulfillment_line_item` to `false`. The inventory metrics
       then fall back to the order-level link, counted once per line and location.
+      If `quantity_sold` is 0 for every inventory level of a connection after you upgrade, that connection
+      likely doesn't sync these tables.
 contributors:
 - name: Bishop Kammeraad
   github_handle: porkedchop

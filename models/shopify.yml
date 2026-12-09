@@ -892,19 +892,19 @@ models:
       - name: quantity_sold
         description: Total units shipped from this inventory level. Includes refunds. Counts only the units each fulfillment contains, and excludes cancelled, errored, and failed fulfillments.
       - name: count_distinct_orders
-        description: The number of distinct orders placed from this inventory level. 
+        description: The number of distinct orders placed from this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: count_distinct_customers
-        description: The number of distinct customers (based on customer_id) that have placed orders against this inventory level.
+        description: The number of distinct customers (based on customer_id) that have placed orders against this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: count_distinct_customer_emails
-        description: The number of distinct customer emails that have placed orders against this inventory level.
+        description: The number of distinct customer emails that have placed orders against this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: first_order_timestamp
-        description: The timetamp of the first order against this inventory level.
+        description: The timetamp of the first order against this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: last_order_timestamp
-        description: The timestamp of the first order against this inventory level.
+        description: The timestamp of the first order against this inventory level. Excludes orders whose fulfillments of a line from this location were all cancelled, errored, or failed.
       - name: subtotal_sold_refunds
-        description: The monetary amount (in shop currency) of inventory level goods that have been refunded. When a line ships from more than one location, its refund is split by each location's share of the line's units.
+        description: The monetary amount (in shop currency) of inventory level goods that have been refunded. Excludes `cancel` refunds, which are for units that never shipped. When a line ships from more than one location, its refunds are split by each location's share of the line's shipped units.
       - name: quantity_sold_refunds 
-        description: The quantity of inventory level goods that have been refunded. When a line ships from more than one location, its refund is split by each location's share of the line's units, so this can be a fraction.
+        description: The quantity of inventory level goods that have been refunded. Excludes `cancel` refunds, which are for units that never shipped. When a line ships from more than one location, its refunds are split by each location's share of the line's shipped units, so this can be a fraction.
       - name: net_subtotal_sold
         description: Net monetary amount sold (in shop currency) from the inventory level. Excludes refunds.
       - name: net_quantity_sold

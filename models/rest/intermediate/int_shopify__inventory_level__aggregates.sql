@@ -33,6 +33,10 @@ refunds as (
         sum(coalesce(subtotal, 0)) as subtotal
 
     from refunds
+    {% if var('shopify_using_fulfillment_order_line', true) %}
+    -- cancel refunds are for units removed before they shipped, so no location sold them
+    where lower(coalesce(restock_type, '')) != 'cancel'
+    {% endif %}
     group by 1,2
 ),
 
@@ -140,8 +144,13 @@ allocated as (
         {% if var('shopify_using_fulfillment_order_line', true) %}
         -- share of the order line shipped from this location, used to split the line's amounts across locations
         coalesce(cast(line_locations.quantity_sold as {{ dbt.type_float() }}) / nullif(line_locations.quantity, 0), 0) as location_share,
+        -- share of the line's shipped units sent from this location, used to split the line's refunds across locations
+        coalesce(cast(line_locations.quantity_sold as {{ dbt.type_float() }}) / nullif(sum(line_locations.quantity_sold) over (partition by line_locations.order_line_id, line_locations.source_relation), 0), 0) as refund_share,
+        line_locations.quantity_sold > 0 as is_sold,
         {% else %}
         1 as location_share,
+        1 as refund_share,
+        true as is_sold,
         {% endif %}
 
         refunds_aggregated.subtotal as subtotal_sold_refunds,
@@ -161,13 +170,14 @@ line_location_aggregated as (
         source_relation,
         sum(pre_tax_price * location_share) as subtotal_sold,
         sum(quantity_sold) as quantity_sold,
-        count(distinct order_id) as count_distinct_orders,
-        count(distinct customer_id) as count_distinct_customers,
-        count(distinct email) as count_distinct_customer_emails,
-        min(order_created_timestamp) as first_order_timestamp,
-        max(order_created_timestamp) as last_order_timestamp,
-        sum(coalesce(subtotal_sold_refunds, 0) * location_share) as subtotal_sold_refunds,
-        sum(coalesce(quantity_sold_refunds, 0) * location_share) as quantity_sold_refunds
+        -- a location whose fulfillments of a line were all cancelled didn't sell it
+        count(distinct case when is_sold then order_id end) as count_distinct_orders,
+        count(distinct case when is_sold then customer_id end) as count_distinct_customers,
+        count(distinct case when is_sold then email end) as count_distinct_customer_emails,
+        min(case when is_sold then order_created_timestamp end) as first_order_timestamp,
+        max(case when is_sold then order_created_timestamp end) as last_order_timestamp,
+        sum(coalesce(subtotal_sold_refunds, 0) * refund_share) as subtotal_sold_refunds,
+        sum(coalesce(quantity_sold_refunds, 0) * refund_share) as quantity_sold_refunds
 
     from allocated
     {{ dbt_utils.group_by(n=3) }}

@@ -53,8 +53,11 @@ Merge was chosen for the remaining models since this can handle updates to the r
 The `shopify__inventory_levels` and `shopify_gql__inventory_levels` models report sales per location. The `fulfillment` table stores the location, but it has no link to individual order lines. We use the `fulfillment_order_line` (REST API) and `fulfillment_line_item` (GraphQL API) tables to credit each order line only to the fulfillments that contain it.
 
 - `quantity_sold` counts the units each location shipped. We exclude `cancelled`, `error`, and `failure` fulfillments, so a cancelled fulfillment that is shipped again counts once.
-- `subtotal_sold`, `subtotal_sold_refunds`, and `quantity_sold_refunds` are split by each location's share of the line's units. For example, a 2-unit line that ships 1 unit from each of two locations credits half of its amount and half of its refunds to each location. Totals across locations add up to the line's real amount, but `quantity_sold_refunds` can be a fraction.
-- Refunds are not tied to a location in the source data, so we split them the same way as the sale.
+- `subtotal_sold` is split by each location's share of the line's ordered units. For example, a 2-unit line that ships 1 unit from each of two locations credits half of its amount to each location.
+- `subtotal_sold_refunds` and `quantity_sold_refunds` exclude refunds with a `restock_type` of `cancel`, because those units were removed from the order before they shipped. We split the other refunds by each location's share of the line's shipped units. For example, if a 2-unit line ships 1 unit and that unit is returned, the full refund goes to the location that shipped it. `quantity_sold_refunds` can be a fraction.
+- Refund lines have a `location_id`, but it's the location the units are restocked to, which can differ from the location that shipped them. It's also empty for `no_restock` refunds. So we split refunds by shipped units instead.
+- A `no_restock` refund for a unit that never shipped still goes to the locations that shipped the line's other units. The source data doesn't show which units a `no_restock` refund covers.
+- A location whose fulfillments of a line were all `cancelled`, `error`, or `failure` doesn't count that line toward `count_distinct_orders`, `count_distinct_customers`, `count_distinct_customer_emails`, or the order timestamps.
 
 The `count_fulfillment_*` columns follow the same link: they count only the fulfillments that contain the inventory level's product variant, not every fulfillment on the order.
 
